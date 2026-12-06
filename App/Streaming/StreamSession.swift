@@ -70,6 +70,9 @@ final class StreamSession {
 		case ended(error: String?)
 	}
 
+	/// Dubbing app: never play the game audio on the phone
+	static var muteGameAudio = false
+
 	static let maxReconnectAttempts = 3
 	/// After a settings change the PS5 takes a while to let go of the old connection,
 	/// so wait before the first attempt and between retries
@@ -696,7 +699,7 @@ final class StreamSession {
 
 	/// Paused streams are silent, except in another app with "Keep playing in the background" on
 	private func applyAudioMute() {
-		audio.muted = paused && !(backgrounded && settings.backgroundAudio)
+		audio.muted = Self.muteGameAudio || (paused && !(backgrounded && settings.backgroundAudio))
 	}
 
 	/// Sends mic audio while streaming, unmuted and not paused, and tells the console to match

@@ -16,7 +16,7 @@ settings:
 packages:
   PS5DubKit:
     url: https://github.com/andriygriniava-commits/PS5DubKit
-    from: 0.1.0
+    from: 0.2.0
 targets:
   iPlay5:
     type: application
@@ -46,6 +46,7 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: PS5 Dub
+        CFBundleLocalizations: [en, uk]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         IPlay5SourceRef: $(IPLAY5_SOURCE_REF)
@@ -71,8 +72,8 @@ targets:
         UIViewControllerBasedStatusBarAppearance: true
         # Lets ProMotion run above 60 Hz
         CADisableMinimumFrameDurationOnPhone: true
-        NSLocalNetworkUsageDescription: PS5 Dub finds and connects to your PS5 on the local network for Remote Play.
-        NSMicrophoneUsageDescription: PS5 Dub sends your voice to your PS5 for game and party chat when Microphone is on in settings.
+        NSLocalNetworkUsageDescription: PS5 Dub finds your console and connects to it on the local network.
+        NSMicrophoneUsageDescription: PS5 Dub does not use the microphone.
         # Settings › Audio › Keep playing in the background: the game audio carries on in other
         # apps, which keeps the stream connected. Off, the engine is paused so iOS suspends us
         UIBackgroundModes:

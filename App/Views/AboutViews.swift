@@ -71,20 +71,20 @@ struct OpenSourceComponent: Identifiable {
 struct AboutSection: View {
 	var body: some View {
 		Section {
-			LabeledContent("Version", value: AppInfo.version)
+			LabeledContent(tr("Version", "Версія"), value: AppInfo.version)
 			Link(destination: AppInfo.sourceURL) {
-				Label("Source code", systemImage: "chevron.left.forwardslash.chevron.right")
+				Label(tr("Source code", "Вихідний код"), systemImage: "chevron.left.forwardslash.chevron.right")
 			}
 			NavigationLink { LicensesView() } label: {
-				Label("Licences", systemImage: "doc.text")
+				Label(tr("Licences", "Ліцензії"), systemImage: "doc.text")
 			}
 			Link(destination: AppInfo.privacyPolicy) {
-				Label("Privacy policy", systemImage: "hand.raised")
+				Label(tr("Privacy policy", "Політика конфіденційності"), systemImage: "hand.raised")
 			}
 		} header: {
-			Text("About")
+			Text(tr("About", "Про додаток"))
 		} footer: {
-			Text("PS5 Dub is free software under the GNU Affero General Public License v3, based on iPlay5 and chiaki-ng. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.")
+			Text(tr("PS5 Dub is free software under the GNU Affero General Public License v3, based on iPlay5 and chiaki-ng. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.", "PS5 Dub — вільне програмне забезпечення за ліцензією GNU Affero GPL v3, створене на основі iPlay5 і chiaki-ng. Ви можете отримати його код, змінювати й поширювати за тією ж ліцензією. Не пов'язаний із Sony Interactive Entertainment і не схвалений нею."))
 		}
 	}
 }

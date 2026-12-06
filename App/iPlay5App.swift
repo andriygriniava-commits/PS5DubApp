@@ -15,11 +15,13 @@ struct iPlay5App: App {
 
 	init() {
 		ChiakiLib.initialise()
+		// Dubbing app: the game sound stays off, only the translated voice is heard
+		StreamSession.muteGameAudio = true
 	}
 
 	var body: some Scene {
 		WindowGroup {
-			ConsoleListView()
+			MainFlowView()
 				.environment(consoles)
 				.environment(settings)
 				.environment(bitrateMemory)

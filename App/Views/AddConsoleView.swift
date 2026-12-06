@@ -23,28 +23,28 @@ struct AddConsoleView: View {
 				accountSection
 
 				Section {
-					TextField("8-digit PIN", text: $pin)
+					TextField(tr("8-digit code", "8-значний код"), text: $pin)
 						.keyboardType(.numberPad)
 						.font(.body.monospaced())
 				} header: {
-					Text("Link code")
+					Text(tr("Link code", "Код прив'язки"))
 				} footer: {
-					Text("On the PS5: Settings › System › Remote Play › Link Device.")
+					Text(tr("On the console open: Settings › System › Remote Play › Link Device, and enter the 8-digit code shown there.", "На консолі відкрийте: Settings › System › Remote Play › Link Device (назви залежать від мови консолі) і введіть тут 8-значний код, який вона покаже."))
 				}
 
 				if let error {
 					Section { Text(error).foregroundStyle(.red) }
 				}
 			}
-			.navigationTitle("Add console")
+			.navigationTitle(tr("Link a console", "Прив'язка консолі"))
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+				ToolbarItem(placement: .cancellationAction) { Button(tr("Cancel", "Скасувати")) { dismiss() } }
 				ToolbarItem(placement: .confirmationAction) {
 					if registering {
 						ProgressView()
 					} else {
-						Button("Link") { Task { await register() } }
+						Button(tr("Link", "Прив'язати")) { Task { await register() } }
 							.disabled(!canSubmit)
 					}
 				}
@@ -72,7 +72,7 @@ struct AddConsoleView: View {
 				if discovery.consoles.isEmpty {
 					HStack(spacing: 10) {
 						ProgressView()
-						Text("Looking for consoles…").foregroundStyle(.secondary)
+						Text(tr("Looking for consoles…", "Шукаю консолі…")).foregroundStyle(.secondary)
 					}
 				}
 				ForEach(discovery.consoles) { console in
@@ -81,7 +81,7 @@ struct AddConsoleView: View {
 					} label: {
 						HStack {
 							VStack(alignment: .leading, spacing: 2) {
-								Text(console.name.isEmpty ? "PlayStation" : console.name).foregroundStyle(.primary)
+								Text(console.name.isEmpty ? tr("Console", "Консоль") : console.name).foregroundStyle(.primary)
 								Text("\(console.host) · \(stateText(console))").font(.caption).foregroundStyle(.secondary)
 							}
 							Spacer()
@@ -92,30 +92,29 @@ struct AddConsoleView: View {
 					}
 				}
 			} else {
-				TextField("IP address, e.g. 192.168.1.50", text: $manualHost)
+				TextField(tr("IP address, e.g. 192.168.1.50", "IP-адреса, наприклад 192.168.1.50"), text: $manualHost)
 					.keyboardType(.numbersAndPunctuation)
 					.textInputAutocapitalization(.never)
 					.autocorrectionDisabled()
-				Toggle("PS5", isOn: $manualPS5)
 			}
-			Button(manualEntry ? "Search the network instead" : "Enter IP address manually") {
+			Button(manualEntry ? tr("Search the network instead", "Шукати в мережі") : tr("Enter IP address manually", "Ввести IP-адресу вручну")) {
 				manualEntry.toggle()
 			}
 			.font(.callout)
 		} header: {
-			Text("Console")
+			Text(tr("Console", "Консоль"))
 		} footer: {
 			Text(manualEntry
-				? "Find it on the PS5 under Settings › System › System Software › Console Information."
-				: "The PS5 needs to be on, or in rest mode with Remote Play enabled, and on the same Wi-Fi.")
+				? tr("Find it on the console under Settings › System › System Software › Console Information.", "Знайдіть її на консолі: Settings › System › System Software › Console Information.")
+				: tr("The console must be on, or in rest mode with Remote Play enabled, and on the same Wi-Fi.", "Консоль має бути увімкнена або в режимі очікування з увімкненою віддаленою грою, і в тій самій мережі Wi-Fi."))
 		}
 	}
 
 	private func stateText(_ console: DiscoveredConsole) -> String {
 		switch console.state {
-		case .ready: "On"
-		case .standby: "Rest mode"
-		case .unknown: "Unknown"
+		case .ready: tr("On", "Увімкнена")
+		case .standby: tr("Rest mode", "Режим очікування")
+		case .unknown: tr("Unknown", "Невідомо")
 		}
 	}
 
@@ -139,9 +138,9 @@ struct AddConsoleView: View {
 				Button {
 					showingSignIn = true
 				} label: {
-					Label("Sign in to PSN", systemImage: "person.crop.circle")
+					Label(tr("Sign in", "Увійти"), systemImage: "person.crop.circle")
 				}
-				TextField("Or paste it, e.g. AbCdEfGhIjk=", text: $accountID)
+				TextField(tr("Or paste the account ID", "Або вставте ідентифікатор акаунта"), text: $accountID)
 					.textInputAutocapitalization(.never)
 					.autocorrectionDisabled()
 					.font(.body.monospaced())
@@ -149,13 +148,13 @@ struct AddConsoleView: View {
 				HStack {
 					Text(accountID).font(.body.monospaced())
 					Spacer()
-					Button("Change") { editingAccountID = true }.font(.callout)
+					Button(tr("Change", "Змінити")) { editingAccountID = true }.font(.callout)
 				}
 			}
 		} header: {
-			Text("PSN account")
+			Text(tr("Account", "Обліковий запис"))
 		} footer: {
-			Text("Signing in only looks up your account ID, which the PS5 needs to link. Your password and login aren't stored.")
+			Text(tr("Signing in only looks up your account ID, which the console needs to link. Your password and login aren't stored.", "Вхід лише дізнається ідентифікатор акаунта, потрібний консолі для прив'язки. Ваші пароль і логін не зберігаються."))
 		}
 	}
 
