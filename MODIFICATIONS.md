@@ -19,8 +19,8 @@ Changes made by the author of this fork on 2026-12-06 and later. Exact per-line 
 - `App/Streaming/StreamSession.swift` - each decoded video frame is also passed to PS5DubKit (one added call); an option to keep the game audio muted.
 - `App/Simple/*` - new simple user interface (account, console, dubbing screen) replacing the original game screens.
 - `App/Resources/*/InfoPlist.strings`, `App/Assets.xcassets` - app name texts (en, uk) and a new app icon.
-- Original game screens (`StreamView`, `SettingsView`, `ConsoleListView`) are no longer reachable from the interface.
-- `App/Views/ConsoleListView.swift`, `App/Views/AboutViews.swift`, `App/Models/DeviceLayout.swift` - app name in titles and texts; source link points to this fork; privacy link points to `docs/privacy.md` of this fork.
+- Removed the original game screens and their assets (`StreamView`, `SettingsView`, `ConsoleListView`, `ControlsGuideView`, `ControllerTestView`, `ControllerScene`, `ControllerSceneView`, `DualSense.usdz`, `VirtualControlsGuide.png`); the Remote Play engine itself is unchanged.
+- `App/Views/AboutViews.swift`, `App/Views/AddConsoleView.swift`, `App/Views/PSNSignInView.swift`, `App/Models/DeviceLayout.swift` - texts translated (en, uk), neutral wording; source link points to this fork; privacy link points to `docs/privacy.md` of this fork.
 - `docs/privacy.md` - paragraph added about subtitle text being sent to Google Gemini when the optional Gemini mode is used.
 
 ## Separate code (not copied from the projects above)
