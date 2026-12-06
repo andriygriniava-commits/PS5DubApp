@@ -13,6 +13,10 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     # Git ref that Settings › About › Source code links to. Release builds use their tag
     IPLAY5_SOURCE_REF: main
+packages:
+  PS5DubKit:
+    url: https://github.com/andriygriniava-commits/PS5DubKit
+    from: 0.1.0
 targets:
   iPlay5:
     type: application
@@ -22,6 +26,7 @@ targets:
     dependencies:
       - framework: Frameworks/ChiakiKit.xcframework
         embed: false
+      - package: PS5DubKit
     # Signing team and bundle ID live in Config/Local.xcconfig (see Config/Signing.xcconfig)
     configFiles:
       Debug: Config/Signing.xcconfig
