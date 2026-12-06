@@ -36,5 +36,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: iPlay5-fork-unsigned-ipa
-          path: build/iPlay5.ipa
+          name: PS5DubApp-unsigned-ipa
+          path: build/PS5DubApp.ipa

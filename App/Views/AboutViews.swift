@@ -11,9 +11,9 @@ enum AppInfo {
 		return "\(short) (\(build))"
 	}
 
-	static let repository = URL(string: "https://github.com/reefbarman/iPlay5")!
+	static let repository = URL(string: "https://github.com/andriygriniava-commits/iPlay5")!
 	/// docs/privacy.md on the GitHub Pages site
-	static let privacyPolicy = URL(string: "https://reefbarman.github.io/iPlay5/privacy.html")!
+	static let privacyPolicy = URL(string: "https://github.com/andriygriniava-commits/iPlay5/blob/main/docs/privacy.md")!
 
 	static var sourceURL: URL {
 		let ref = (info?["IPlay5SourceRef"] as? String).flatMap { $0.isEmpty || $0.hasPrefix("$(") ? nil : $0 } ?? "main"
@@ -84,7 +84,7 @@ struct AboutSection: View {
 		} header: {
 			Text("About")
 		} footer: {
-			Text("iPlay5 is free software under the GNU Affero General Public License v3. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.")
+			Text("PS5 Dub is free software under the GNU Affero General Public License v3, based on iPlay5 and chiaki-ng. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.")
 		}
 	}
 }

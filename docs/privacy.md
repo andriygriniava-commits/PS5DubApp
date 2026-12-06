@@ -32,3 +32,8 @@ iPlay5 doesn't knowingly collect data from anyone, including children, because i
 ## Changes and contact
 
 If this policy changes, the updated version will be published on this page, and its history is in the [GitHub repository](https://github.com/reefbarman/iPlay5/commits/main/docs/privacy.md). For questions, open an [issue on GitHub](https://github.com/reefbarman/iPlay5/issues).
+
+---
+## PS5 Dub (fork) - subtitle dubbing
+
+When "Subtitle dubbing" is on, text recognised inside the subtitle frame is sent to Google's Gemini API using the API key you entered, to be translated. Nothing else is sent. The recognised picture area is processed on the device (Apple Vision); only the recognised text leaves the device. Your Gemini key is stored on the device in app preferences. The app has no accounts, analytics or ads.

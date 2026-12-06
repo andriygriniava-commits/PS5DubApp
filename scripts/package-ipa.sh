@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds an unsigned build/iPlay5.ipa for sideloading. SideStore, AltStore and
+# Builds an unsigned build/PS5DubApp.ipa for sideloading. SideStore, AltStore and
 # Sideloadly re-sign it with the installer's own Apple ID.
 #
 #   scripts/package-ipa.sh
@@ -11,12 +11,12 @@ cd "$ROOT"
 
 VERSION="${VERSION:-0.0.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
-BUNDLE_ID="${BUNDLE_ID:-io.github.reefbarman.iplay5}"
+BUNDLE_ID="${BUNDLE_ID:-com.andriy.ps5dub}"
 # Settings › About › Source code links here. Tagged releases point at their tag
 if [ "$VERSION" = 0.0.0 ]; then SOURCE_REF="${SOURCE_REF:-main}"; else SOURCE_REF="${SOURCE_REF:-v$VERSION}"; fi
 DERIVED="$ROOT/build/DerivedData-ipa"
 STAGE="$ROOT/build/ipa"
-OUT="$ROOT/build/iPlay5.ipa"
+OUT="$ROOT/build/PS5DubApp.ipa"
 
 [ -d Frameworks/ChiakiKit.xcframework ] || scripts/build-chiaki.sh
 xcodegen generate
@@ -30,6 +30,6 @@ xcodebuild -project iPlay5.xcodeproj -scheme iPlay5 -configuration Release \
 
 rm -rf "$STAGE" "$OUT"
 mkdir -p "$STAGE/Payload"
-cp -R "$DERIVED/Build/Products/Release-iphoneos/iPlay5.app" "$STAGE/Payload/"
+cp -R "$DERIVED/Build/Products/Release-iphoneos/PS5DubApp.app" "$STAGE/Payload/"
 (cd "$STAGE" && zip -qry "$OUT" Payload)
 echo "Built $OUT"

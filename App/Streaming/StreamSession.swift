@@ -625,7 +625,7 @@ final class StreamSession {
 			guard let self else { return }
 			switch result {
 			case .success(let (dir, count)):
-				captureStatus = "Saved \(count) frames: Files › iPlay5 › Frame captures › \(dir.lastPathComponent)"
+				captureStatus = "Saved \(count) frames: Files › PS5 Dub › Frame captures › \(dir.lastPathComponent)"
 			case .failure(let error):
 				captureStatus = "Capture failed: \(error.localizedDescription)"
 			}
