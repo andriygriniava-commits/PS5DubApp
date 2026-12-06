@@ -37,3 +37,5 @@ If this policy changes, the updated version will be published on this page, and 
 ## PS5 Dub (fork) - subtitle dubbing
 
 When "Subtitle dubbing" is on, text recognised inside the subtitle frame is sent to Google's Gemini API using the API key you entered, to be translated. Nothing else is sent. The recognised picture area is processed on the device (Apple Vision); only the recognised text leaves the device. Your Gemini key is stored on the device in app preferences. The app has no accounts, analytics or ads.
+
+When the optional "Gemini voice" is switched on, the translated sentence is also sent to Google's Gemini API to be turned into speech, using the same API key. Without a key, or with the option off, speech is produced on the device by the system voice and nothing is sent.

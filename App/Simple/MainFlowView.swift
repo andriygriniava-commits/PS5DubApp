@@ -13,6 +13,14 @@ struct MainFlowView: View {
 		NavigationStack {
 			List {
 				Section {
+					Text(tr("Aurevo — Feel every story", "Aurevo — Відчуй кожну історію"))
+						.font(.title3.weight(.semibold))
+						.foregroundStyle(.secondary)
+						.frame(maxWidth: .infinity, alignment: .center)
+				}
+				.listRowBackground(Color.clear)
+
+				Section {
 					if accountID.isEmpty {
 						Button { showingSignIn = true } label: {
 							Label(tr("Sign in", "Увійти"), systemImage: "person.crop.circle")
@@ -34,12 +42,27 @@ struct MainFlowView: View {
 
 				Section {
 					ForEach(store.consoles) { console in
-						HStack {
+						VStack(spacing: 10) {
 							Label(console.name.isEmpty ? tr("Console", "Консоль") : console.name, systemImage: "gamecontroller")
-							Spacer()
-							Button(tr("Start", "Запустити")) { playing = console }
-								.buttonStyle(.borderedProminent)
+								.frame(maxWidth: .infinity, alignment: .leading)
+							Button {
+								playing = console
+							} label: {
+								Text(tr("Start dubbing", "Запустити озвучку"))
+									.font(.headline)
+									.frame(maxWidth: .infinity)
+									.padding(.vertical, 8)
+							}
+							.buttonStyle(.borderedProminent)
+							.controlSize(.large)
+							.disabled(accountID.isEmpty)
+							if accountID.isEmpty {
+								Text(tr("Sign in first (step 1).", "Спершу увійдіть в обліковий запис (крок 1)."))
+									.font(.footnote)
+									.foregroundStyle(.secondary)
+							}
 						}
+						.padding(.vertical, 4)
 					}
 					.onDelete { offsets in
 						for index in offsets { store.remove(store.consoles[index]) }
@@ -62,15 +85,15 @@ struct MainFlowView: View {
 					NavigationLink {
 						DubbingSettingsPage()
 					} label: {
-						Label(tr("Translation key (optional)", "Ключ перекладу (необов'язково)"), systemImage: "key")
+						Label(tr("Translation and voice", "Переклад і голос"), systemImage: "waveform")
 					}
 				} header: {
-					Text(tr("3. Better translation", "3. Якісніший переклад"))
+					Text(tr("3. Voice and translation", "3. Голос і переклад"))
 				}
 
 				AboutSection()
 			}
-			.navigationTitle("PS5 Dub")
+			.navigationTitle("AUREVO")
 			.sheet(isPresented: $showingSignIn) {
 				PSNSignInView { id in
 					accountID = id

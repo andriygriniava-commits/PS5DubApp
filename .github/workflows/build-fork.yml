@@ -36,5 +36,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: PS5DubApp-unsigned-ipa
-          path: build/PS5DubApp.ipa
+          name: AUREVO-unsigned-ipa
+          path: build/AUREVO.ipa

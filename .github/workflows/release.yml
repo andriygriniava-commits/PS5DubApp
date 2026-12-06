@@ -40,8 +40,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/PS5DubApp.ipa --title "PS5 Dub $GITHUB_REF_NAME" --generate-notes \
-            || gh release upload "$GITHUB_REF_NAME" build/PS5DubApp.ipa --clobber
+          gh release create "$GITHUB_REF_NAME" build/AUREVO.ipa --title "AUREVO $GITHUB_REF_NAME" --generate-notes \
+            || gh release upload "$GITHUB_REF_NAME" build/AUREVO.ipa --clobber
 
       - name: Update sideload source
         run: |
@@ -49,7 +49,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git checkout -B main origin/main
-          scripts/update-source.sh "${GITHUB_REF_NAME#v}" build/PS5DubApp.ipa \
+          scripts/update-source.sh "${GITHUB_REF_NAME#v}" build/AUREVO.ipa \
             "https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/iPlay5.ipa"
           git add altstore-source.json
           git commit -m "chore: add ${GITHUB_REF_NAME} to sideload source"

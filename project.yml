@@ -16,7 +16,7 @@ settings:
 packages:
   PS5DubKit:
     url: https://github.com/andriygriniava-commits/PS5DubKit
-    from: 0.2.0
+    from: 0.3.0
 targets:
   iPlay5:
     type: application
@@ -33,7 +33,7 @@ targets:
       Release: Config/Signing.xcconfig
     settings:
       base:
-        PRODUCT_NAME: PS5DubApp
+        PRODUCT_NAME: AUREVO
         PRODUCT_BUNDLE_IDENTIFIER: $(IPLAY5_BUNDLE_ID)
         # iPhone and iPad
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -45,7 +45,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: PS5 Dub
+        CFBundleDisplayName: AUREVO
         CFBundleLocalizations: [en, uk]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -72,8 +72,8 @@ targets:
         UIViewControllerBasedStatusBarAppearance: true
         # Lets ProMotion run above 60 Hz
         CADisableMinimumFrameDurationOnPhone: true
-        NSLocalNetworkUsageDescription: PS5 Dub finds your console and connects to it on the local network.
-        NSMicrophoneUsageDescription: PS5 Dub does not use the microphone.
+        NSLocalNetworkUsageDescription: AUREVO finds your console and connects to it on the local network.
+        NSMicrophoneUsageDescription: AUREVO does not use the microphone.
         # Settings › Audio › Keep playing in the background: the game audio carries on in other
         # apps, which keeps the stream connected. Off, the engine is paused so iOS suspends us
         UIBackgroundModes:

@@ -11,9 +11,9 @@ enum AppInfo {
 		return "\(short) (\(build))"
 	}
 
-	static let repository = URL(string: "https://github.com/andriygriniava-commits/iPlay5")!
+	static let repository = URL(string: "https://github.com/andriygriniava-commits/PS5DubApp")!
 	/// docs/privacy.md on the GitHub Pages site
-	static let privacyPolicy = URL(string: "https://github.com/andriygriniava-commits/iPlay5/blob/main/docs/privacy.md")!
+	static let privacyPolicy = URL(string: "https://github.com/andriygriniava-commits/PS5DubApp/blob/main/docs/privacy.md")!
 
 	static var sourceURL: URL {
 		let ref = (info?["IPlay5SourceRef"] as? String).flatMap { $0.isEmpty || $0.hasPrefix("$(") ? nil : $0 } ?? "main"
@@ -35,7 +35,7 @@ struct OpenSourceComponent: Identifiable {
 		.init(
 			name: "iPlay5", license: "AGPL-3.0-only",
 			notice: "Copyright reefbarman and iPlay5 contributors.",
-			url: AppInfo.repository, file: "iPlay5"),
+			url: URL(string: "https://github.com/reefbarman/iPlay5")!, file: "iPlay5"),
 		.init(
 			name: "chiaki-ng", license: "AGPL-3.0-only",
 			notice: "Copyright Florian Märkl and the Chiaki contributors, and streetpea and the chiaki-ng contributors. iPlay5 is built on chiaki-ng's Remote Play library.",
@@ -84,7 +84,7 @@ struct AboutSection: View {
 		} header: {
 			Text(tr("About", "Про додаток"))
 		} footer: {
-			Text(tr("PS5 Dub is free software under the GNU Affero General Public License v3, based on iPlay5 and chiaki-ng. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.", "PS5 Dub — вільне програмне забезпечення за ліцензією GNU Affero GPL v3, створене на основі iPlay5 і chiaki-ng. Ви можете отримати його код, змінювати й поширювати за тією ж ліцензією. Не пов'язаний із Sony Interactive Entertainment і не схвалений нею."))
+			Text(tr("AUREVO is free software under the GNU Affero General Public License v3, based on iPlay5 and chiaki-ng. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.", "AUREVO — вільне програмне забезпечення за ліцензією GNU Affero GPL v3, створене на основі iPlay5 і chiaki-ng. Ви можете отримати його код, змінювати й поширювати за тією ж ліцензією. Не пов'язаний із Sony Interactive Entertainment і не схвалений нею."))
 		}
 	}
 }

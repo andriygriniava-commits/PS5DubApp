@@ -5,20 +5,21 @@ which is licensed under AGPL-3.0-only and is itself based on chiaki-ng and Chiak
 and includes Takion v20 support ported from P5M (AGPL-3.0).
 
 The licence texts and copyright notices of the original authors are kept unchanged
-(see `LICENSE`, `App/Resources/Licenses` and Settings > About > Licences in the app).
+(see `LICENSE`, `App/Resources/Licenses` and About > Licences in the app).
 
 ## What was changed (first modification dated 2026-12-06)
 
 Changes made by the author of this fork on 2026-12-06 and later. Exact per-line history is in the git log.
 
 - `.github/workflows/build-fork.yml` - added (manual/push unsigned IPA build for this fork).
-- `.github/workflows/release.yml` - artifact name changed from `iPlay5.ipa` to `PS5DubApp.ipa`.
-- `project.yml` - app display name, product name, permission texts, dependency on the separate package PS5DubKit.
+- `.github/workflows/release.yml` - artifact name changed from `iPlay5.ipa` to `AUREVO.ipa`.
+- `project.yml` - app name (AUREVO), product name, permission texts, dependency on the separate package PS5DubKit.
 - `Config/Signing.xcconfig`, `scripts/package-ipa.sh` - bundle identifier and output names changed.
 - `App/Info.plist` - app display name and permission texts changed.
-- `App/Streaming/StreamSession.swift` - each decoded video frame is also passed to PS5DubKit (one added call).
-- `App/Views/StreamView.swift` - subtitle frame overlay from PS5DubKit added (one added view).
-- `App/Views/SettingsView.swift` - "Dubbing" settings entry added.
+- `App/Streaming/StreamSession.swift` - each decoded video frame is also passed to PS5DubKit (one added call); an option to keep the game audio muted.
+- `App/Simple/*` - new simple user interface (account, console, dubbing screen) replacing the original game screens.
+- `App/Resources/*/InfoPlist.strings`, `App/Assets.xcassets` - app name texts (en, uk) and a new app icon.
+- Original game screens (`StreamView`, `SettingsView`, `ConsoleListView`) are no longer reachable from the interface.
 - `App/Views/ConsoleListView.swift`, `App/Views/AboutViews.swift`, `App/Models/DeviceLayout.swift` - app name in titles and texts; source link points to this fork; privacy link points to `docs/privacy.md` of this fork.
 - `docs/privacy.md` - paragraph added about subtitle text being sent to Google Gemini when the optional Gemini mode is used.
 
