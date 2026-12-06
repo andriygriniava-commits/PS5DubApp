@@ -34,7 +34,7 @@ final class DubbingController: ObservableObject {
 	@Published var isEnabled: Bool {
 		didSet {
 			UserDefaults.standard.set(isEnabled, forKey: "Dub.enabled")
-			lock.lock(); _enabled = isEnabled; lock.unlock()
+			lock.lock(); mirrorEnabled = isEnabled; lock.unlock()
 			if isEnabled {
 				setStatus("Очікую субтитри...")
 			} else {
@@ -51,7 +51,7 @@ final class DubbingController: ObservableObject {
 			let clamped = region.clamped()
 			if clamped != region { region = clamped }
 			if let data = try? JSONEncoder().encode(clamped) { UserDefaults.standard.set(data, forKey: "Dub.region") }
-			lock.lock(); _region = clamped; lock.unlock()
+			lock.lock(); mirrorRegion = clamped; lock.unlock()
 		}
 	}
 	@Published var apiKey: String {
@@ -76,8 +76,8 @@ final class DubbingController: ObservableObject {
 	private let work = DispatchQueue(label: "dubbing.work", qos: .userInitiated)
 
 	private let lock = NSLock()
-	private var _enabled = false
-	private var _region = SubtitleRegion()
+	private var mirrorEnabled = false
+	private var mirrorRegion = SubtitleRegion()
 	private var busy = false
 	private var lastTick: CFTimeInterval = 0
 	private let interval: CFTimeInterval = 0.5
@@ -98,8 +98,8 @@ final class DubbingController: ObservableObject {
 			region = SubtitleRegion()
 		}
 		apiKey = d.string(forKey: "UserGeminiAPIKey") ?? ""
-		_enabled = isEnabled
-		_region = region
+		mirrorEnabled = isEnabled
+		mirrorRegion = region
 		pipelineStatus = isEnabled ? "Очікую субтитри..." : "Вимкнено"
 		voiceInfo = speech.voiceDescription
 	}
@@ -143,8 +143,8 @@ final class DubbingController: ObservableObject {
 	func processFrame(_ pixelBuffer: CVPixelBuffer) {
 		lock.lock()
 		let now = CACurrentMediaTime()
-		let due = _enabled && !busy && (now - lastTick) >= interval
-		let rect = _region
+		let due = mirrorEnabled && !busy && (now - lastTick) >= interval
+		let rect = mirrorRegion
 		if due {
 			lastTick = now
 			busy = true
