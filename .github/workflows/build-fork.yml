@@ -1,0 +1,40 @@
+name: Build unsigned IPA (fork)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths-ignore: ["**.md", "docs/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: ./.github/actions/chiakikit
+        with:
+          save: "true"
+
+      - name: Install tools
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew install xcodegen
+          xcodebuild -downloadComponent MetalToolchain || true
+
+      - name: Build IPA
+        run: VERSION="0.14.6" BUILD_NUMBER="${{ github.run_number }}" scripts/package-ipa.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iPlay5-fork-unsigned-ipa
+          path: build/iPlay5.ipa
