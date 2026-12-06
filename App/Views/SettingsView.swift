@@ -45,6 +45,9 @@ struct StreamSettingsForm: View {
 			SettingsLink(title: "Network", systemImage: "wifi", summary: settings.networkSummary) {
 				NetworkSettingsPage(settings: $settings, customConsoleName: customConsoleName)
 			}
+			SettingsLink(title: "Dubbing", systemImage: "waveform", summary: "Субтитри в українську озвучку") {
+				DubbingSettingsPage()
+			}
 			SettingsLink(title: "Debug", systemImage: "ant", summary: settings.frameCapture ? "Frame capture on" : "Off") {
 				DebugSettingsPage(settings: $settings)
 			}

@@ -238,7 +238,11 @@ final class StreamSession {
 
 		let codec = settings.effectiveCodec
 		let decoder = VideoDecoder(hevc: codec == .h265, tenBit: settings.hdr)
-		decoder.onFrame = { [weak renderer] frame in renderer?.display(frame) }
+		// Dubbing: кожен кадр також іде в конвеєр озвучки субтитрів (швидко повертається, якщо вимкнено)
+		decoder.onFrame = { [weak renderer] frame in
+			renderer?.display(frame)
+			DubbingController.shared.processFrame(frame)
+		}
 		self.decoder = decoder
 		configureRenderer()
 		renderer.resetSmoothing()

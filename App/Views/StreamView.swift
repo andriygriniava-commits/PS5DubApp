@@ -261,6 +261,7 @@ struct StreamView: View {
 
 			if let session {
 				overlay(for: session)
+				DubbingRegionOverlay(videoAspect: letterboxAspect(for: session))
 			}
 
 			if showSettingsHint && !showMenuButton && !marketingScreenshotMode {
