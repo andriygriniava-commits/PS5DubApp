@@ -67,25 +67,40 @@ struct OpenSourceComponent: Identifiable {
 	]
 }
 
-/// Settings › About
+/// One quiet row on the main screen; everything else is on its own page (still a visible item in the list, as the AGPL asks)
 struct AboutSection: View {
 	var body: some View {
 		Section {
-			LabeledContent(tr("Version", "Версія"), value: AppInfo.version)
-			Link(destination: AppInfo.sourceURL) {
-				Label(tr("Source code", "Вихідний код"), systemImage: "chevron.left.forwardslash.chevron.right")
+			NavigationLink {
+				AboutPage()
+			} label: {
+				Label(tr("About", "Про додаток"), systemImage: "info.circle")
 			}
-			NavigationLink { LicensesView() } label: {
-				Label(tr("Licences", "Ліцензії"), systemImage: "doc.text")
-			}
-			Link(destination: AppInfo.privacyPolicy) {
-				Label(tr("Privacy policy", "Політика конфіденційності"), systemImage: "hand.raised")
-			}
-		} header: {
-			Text(tr("About", "Про додаток"))
-		} footer: {
-			Text(tr("AUREVO is free software under the GNU Affero General Public License v3, based on iPlay5 and chiaki-ng. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.", "AUREVO — вільне програмне забезпечення за ліцензією GNU Affero GPL v3, створене на основі iPlay5 і chiaki-ng. Ви можете отримати його код, змінювати й поширювати за тією ж ліцензією. Не пов'язаний із Sony Interactive Entertainment і не схвалений нею."))
 		}
+	}
+}
+
+struct AboutPage: View {
+	var body: some View {
+		List {
+			Section {
+				LabeledContent(tr("Version", "Версія"), value: AppInfo.version)
+				Link(destination: AppInfo.sourceURL) {
+					Label(tr("Source code", "Вихідний код"), systemImage: "chevron.left.forwardslash.chevron.right")
+				}
+				NavigationLink { LicensesView() } label: {
+					Label(tr("Licences", "Ліцензії"), systemImage: "doc.text")
+				}
+				Link(destination: AppInfo.privacyPolicy) {
+					Label(tr("Privacy policy", "Політика конфіденційності"), systemImage: "hand.raised")
+				}
+			} footer: {
+				Text(tr("AUREVO is free software under the GNU Affero General Public License v3, based on iPlay5 and chiaki-ng. You can get its source, change it and share it under the same licence; the licence text is under Licences. AUREVO comes with ABSOLUTELY NO WARRANTY. Not affiliated with or endorsed by Sony Interactive Entertainment.",
+				        "AUREVO — вільне програмне забезпечення за ліцензією GNU Affero GPL v3, створене на основі iPlay5 і chiaki-ng. Ви можете отримати його код, змінювати й поширювати за тією ж ліцензією; текст ліцензії в розділі «Ліцензії». AUREVO надається БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ. Не пов'язаний із Sony Interactive Entertainment і не схвалений нею."))
+			}
+		}
+		.navigationTitle(tr("About", "Про додаток"))
+		.navigationBarTitleDisplayMode(.inline)
 	}
 }
 

@@ -48,7 +48,7 @@ struct MainFlowView: View {
 							Button {
 								playing = console
 							} label: {
-								Text(tr("Start dubbing", "Запустити озвучку"))
+								Text(tr("Connect to the console", "Під'єднатись до консолі"))
 									.font(.headline)
 									.frame(maxWidth: .infinity)
 									.padding(.vertical, 8)
@@ -85,10 +85,10 @@ struct MainFlowView: View {
 					NavigationLink {
 						DubbingSettingsPage()
 					} label: {
-						Label(tr("Translation and voice", "Переклад і голос"), systemImage: "waveform")
+						Label(tr("Language and voice", "Мова та голос"), systemImage: "waveform")
 					}
 				} header: {
-					Text(tr("3. Voice and translation", "3. Голос і переклад"))
+					Text(tr("3. Language and voice", "3. Мова та голос"))
 				}
 
 				AboutSection()

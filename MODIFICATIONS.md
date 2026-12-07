@@ -20,7 +20,7 @@ Changes made by the author of this fork on 2026-12-06 and later. Exact per-line 
 - `App/Simple/*` - new simple user interface (account, console, dubbing screen) replacing the original game screens.
 - `App/Resources/*/InfoPlist.strings`, `App/Assets.xcassets` - app name texts (en, uk) and a new app icon.
 - Removed the original game screens and their assets (`StreamView`, `SettingsView`, `ConsoleListView`, `ControlsGuideView`, `ControllerTestView`, `ControllerScene`, `ControllerSceneView`, `DualSense.usdz`, `VirtualControlsGuide.png`); the Remote Play engine itself is unchanged.
-- `App/Views/AboutViews.swift`, `App/Views/AddConsoleView.swift`, `App/Views/PSNSignInView.swift`, `App/Models/DeviceLayout.swift` - texts translated (en, uk), neutral wording; source link points to this fork; privacy link points to `docs/privacy.md` of this fork.
+- `App/Views/AboutViews.swift` (About is a single row opening its own page; a no-warranty sentence added), `App/Views/AddConsoleView.swift`, `App/Views/PSNSignInView.swift`, `App/Models/DeviceLayout.swift` - texts translated (en, uk), neutral wording; source link points to this fork; privacy link points to `docs/privacy.md` of this fork.
 - `docs/privacy.md` - paragraph added about subtitle text being sent to Google Gemini when the optional Gemini mode is used.
 
 ## Separate code (not copied from the projects above)

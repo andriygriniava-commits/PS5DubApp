@@ -16,7 +16,7 @@ settings:
 packages:
   PS5DubKit:
     url: https://github.com/andriygriniava-commits/PS5DubKit
-    from: 0.5.0
+    from: 0.6.0
 targets:
   iPlay5:
     type: application
